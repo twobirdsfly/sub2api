@@ -546,7 +546,6 @@ func (s *AccountUsageService) getUsageForAccount(ctx context.Context, account *A
 						if cache.response != nil && age < apiCacheTTL && !cache.timestamp.Before(refreshAfter) {
 							return apiUsageFetchResult{response: cache.response}, nil
 						}
-						}
 					}
 				}
 				resp, fetchErr := s.fetchOAuthUsageRaw(ctx, account)
